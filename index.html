@@ -1,215 +1,287 @@
 
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUMI AI 💜</title>>
+<meta name="theme-color" content="#f8efff">
+<title>LUMI AI 💜</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#faf7ff;color:#49385c;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fff5f8;
-  color: #633d50;
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:255px;background:#f0e8fa;
+ padding:20px;display:flex;flex-direction:column;
+ gap:14px;flex-shrink:0;
 }
-
-header {
-  background: white;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 15px #f5dce7;
+.brand{font-size:27px;font-weight:bold;color:#9665c7}
+.btn{
+ padding:12px;border-radius:12px;
+ background:#a77bd0;color:white;font-weight:bold;
 }
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #e88bb3;
+.secondary{background:white;color:#8056a9}
+.search{
+ padding:12px;border:1px solid #dfccea;
+ border-radius:12px;width:100%;
 }
-
-header span {
-  color: #a56b87;
+.history{flex:1;overflow:auto}
+.history button{
+ display:block;width:100%;text-align:left;
+ background:transparent;padding:11px;border-radius:9px;
+ color:#5d4772;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;
 }
-
-.hero {
-  text-align: center;
-  padding: 65px 15px 25px;
+.history button:hover{background:#e6d9f3}
+.main{flex:1;min-width:0}
+.topbar{
+ padding:18px 25px;background:white;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #eee4f5;
 }
-
-.hero h1 {
-  font-size: 42px;
-  color: #df82aa;
+.mobile-menu{display:none}
+.hero{text-align:center;padding:45px 15px 15px}
+.hero h1{font-size:36px;color:#a477ce}
+.hero p{color:#8e7b9f}
+.chat{
+ max-width:760px;margin:20px auto;padding:20px;
 }
-
-.hero p {
-  color: #947187;
-  font-size: 16px;
+.welcome{
+ text-align:center;background:#f0e7fa;
+ padding:24px;border-radius:20px;line-height:1.7;
 }
-
-.chat {
-  background: white;
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 25px;
-  border-radius: 25px;
-  box-shadow: 0 8px 30px #f2d9e5;
+.messages{
+ min-height:170px;max-height:390px;overflow:auto;
+ padding:12px 0;
 }
-
-.welcome {
-  background: #fff0f6;
-  padding: 18px;
-  border-radius: 18px;
-  line-height: 1.6;
+.message{
+ padding:13px 16px;border-radius:15px;
+ margin:12px 0;line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-
-.messages {
-  min-height: 150px;
-  max-height: 300px;
-  overflow-y: auto;
-  padding: 10px 0;
+.user{background:#e8d8f7;margin-left:15%}
+.bot{background:white;margin-right:10%;box-shadow:0 2px 10px #eee}
+.composer{
+ background:white;padding:12px;border:1px solid #e7d9ef;
+ border-radius:17px;display:flex;gap:8px;
 }
-
-.message {
-  padding: 12px 15px;
-  border-radius: 15px;
-  margin: 12px 0;
-  line-height: 1.5;
+.composer input{
+ flex:1;min-width:0;border:0;outline:0;padding:10px;
 }
-
-.user {
-  background: #ffe0ed;
-  margin-left: 20%;
+.send{background:#a77bd0;color:white;border-radius:12px;padding:12px}
+.small{font-size:12px;color:#9985a8;text-align:center}
+.page{display:none;max-width:850px;margin:35px auto;padding:20px}
+.page.active{display:block}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.plan{
+ background:white;border:1px solid #eadcf4;
+ padding:20px;border-radius:18px;
 }
-
-.bot {
-  background: #fff0f6;
-  margin-right: 10%;
+.plan h3{color:#9568bf}
+.price{font-size:25px;font-weight:bold}
+.setting{
+ background:white;padding:18px;border-radius:15px;
+ margin:12px 0;
 }
-
-.input-area {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 16px;
-  border: 2px solid #f5c5da;
-  border-radius: 15px;
-  outline: none;
-  font-size: 15px;
-}
-
-button {
-  border: none;
-  background: #e98bb4;
-  color: white;
-  padding: 14px 20px;
-  border-radius: 14px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-button:hover {
-  background: #d96c9e;
-}
-
-.newchat {
-  background: #fff0f6;
-  color: #ce729a;
-  border: 1px solid #f5c5da;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #a98599;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  .hero h1 { font-size: 32px; }
-  .chat { margin: 15px; padding: 17px; }
+@media(max-width:700px){
+ .sidebar{
+ position:fixed;z-index:5;top:0;bottom:0;left:-270px;
+ transition:left .2s;
+ }
+ .sidebar.open{left:0}
+ .mobile-menu{display:block}
+ .plans{grid-template-columns:1fr}
+ .hero h1{font-size:29px}
+ .chat{padding:12px}
+ .page{padding:15px}
 }
 </style>
 </head>
 
 <body>
+<div class="layout">
 
-<header>
-  <div class="logo">🌸 RIFWAN AI</div>
-  <span>Your Cute AI Assistant</span>
+<aside class="sidebar" id="sidebar">
+ <div class="brand">✦ LUMI AI</div>
+ <button class="btn" onclick="newChat()">＋ New Chat</button>
+ <input class="search" id="search" placeholder="Search chats..."
+ oninput="renderHistory()">
+ <b>CHAT HISTORY</b>
+ <div class="history" id="history"></div>
+ <button class="btn secondary" onclick="showPage('plans')">✧ My Plans</button>
+ <button class="btn secondary" onclick="showPage('settings')">⚙ Settings</button>
+ <div class="small">LUMI AI • Your friendly AI</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <button class="mobile-menu secondary" onclick="toggleMenu()">☰</button>
+ <b>Welcome to LUMI</b>
+ <button class="secondary" style="padding:10px;border-radius:10px"
+ onclick="showPage('plans')">Upgrade ✨</button>
 </header>
 
-<section class="hero">
+<section id="chatPage">
+ <div class="hero">
   <h1>Hello, Beautiful! 🎀</h1>
-  <p>Your little space to ask, learn and explore.</p>
+  <p>Your little world to ask, learn and explore.</p>
+ </div>
+ <div class="chat">
+  <div class="welcome">
+   🌷 <b>Welcome to LUMI AI!</b><br>
+   Ask questions, explore ideas and learn something new.
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="composer">
+   <label for="photo" style="cursor:pointer;padding:10px">📎</label>
+   <input type="file" id="photo" accept="image/*" hidden
+   onchange="photoSelected()">
+   <input id="question" placeholder="Ask me anything... 💜"
+   onkeydown="if(event.key==='Enter')sendMessage()">
+   <button class="send" onclick="sendMessage()">➤</button>
+  </div>
+  <p class="small" id="photoStatus">Choose a photo or type a message.</p>
+ </div>
 </section>
 
-<div class="chat">
-
-  <div class="welcome">
-    🌷 <b>Welcome to RIFWAN AI!</b><br>
-    I am your friendly AI assistant.<br>
-    Ask me anything and let's explore together!
+<section class="page" id="plansPage">
+ <h1>Choose Your Plan 💜</h1>
+ <p>Find the LUMI plan that suits you.</p>
+ <div class="plans">
+  <div class="plan">
+   <h3>FREE 🌷</h3>
+   <div class="price">Rs. 0</div>
+   <p>5 photo uploads daily</p>
+   <p>3 image generations daily</p>
+   <p>Basic AI access</p>
   </div>
-
-  <div class="messages" id="messages"></div>
-
-  <div class="input-area">
-    <input id="question" type="text"
-    placeholder="Ask me anything... 💗"
-    onkeydown="if(event.key==='Enter') sendMessage()">
-
-    <button onclick="sendMessage()">Send ➤</button>
+  <div class="plan">
+   <h3>PLUS ✨</h3>
+   <div class="price">Rs. 1,000</div>
+   <p>50 photo uploads daily</p>
+   <p>20 image generations daily</p>
+   <p>Better AI capabilities</p>
   </div>
+  <div class="plan">
+   <h3>PREMIUM 👑</h3>
+   <div class="price">Rs. 1,500</div>
+   <p>Unlimited photo uploads</p>
+   <p>Unlimited image generations</p>
+   <p>Advanced AI capabilities</p>
+  </div>
+ </div>
+ <p class="small">Prices are proposed monthly prices. Payment is not connected yet.</p>
+ <button class="btn" onclick="showPage('chat')">Back to Chat</button>
+</section>
 
-  <br>
-  <button class="newchat" onclick="newChat()">＋ New Chat</button>
+<section class="page" id="settingsPage">
+ <h1>Personalization ⚙</h1>
+ <div class="setting">
+  <b>Choose your personal theme</b><br><br>
+  <button class="btn" onclick="setTheme('#faf7ff','#49385c')">Lavender</button>
+  <button class="btn" onclick="setTheme('#fff5f8','#633d50')">Pink</button>
+  <button class="btn" onclick="setTheme('#eff9ff','#34536c')">Blue</button>
+ </div>
+ <div class="setting">
+  <b>About LUMI AI</b>
+  <p>Made for learning, creativity and exploring.</p>
+ </div>
+ <button class="btn" onclick="showPage('chat')">Back to Chat</button>
+</section>
 
+</main>
 </div>
 
-<footer>
-  Made with 💗 by RIFWAN AI | 2026
-</footer>
-
 <script>
-function sendMessage() {
-  const input = document.getElementById("question");
-  const messages = document.getElementById("messages");
-  const question = input.value.trim();
+let chats=JSON.parse(localStorage.getItem("lumi_chats")||"[]");
+let current=null;
+let selectedPhoto=null;
 
-  if (!question) return;
-
-  const user = document.createElement("div");
-  user.className = "message user";
-  user.textContent = "You: " + question;
-  messages.appendChild(user);
-
-  const reply = document.createElement("div");
-  reply.className = "message bot";
-  reply.textContent =
-    "RIFWAN AI: Hello! 💗 Your beautiful AI website is ready. A real AI connection will be added in the next development step!";
-  messages.appendChild(reply);
-
-  input.value = "";
-  messages.scrollTop = messages.scrollHeight;
+function save(){
+ localStorage.setItem("lumi_chats",JSON.stringify(chats));
+ renderHistory();
 }
-
-function newChat() {
-  document.getElementById("messages").innerHTML = "";
+function newChat(){
+ current=null;
+ selectedPhoto=null;
+ document.getElementById("messages").innerHTML="";
+ document.getElementById("question").value="";
+ document.getElementById("photoStatus").textContent="Choose a photo or type a message.";
+ showPage("chat");
 }
+function renderMessages(){
+ const area=document.getElementById("messages");
+ area.innerHTML="";
+ const chat=chats.find(c=>c.id===current);
+ if(!chat)return;
+ chat.messages.forEach(m=>{
+  const d=document.createElement("div");
+  d.className="message "+m.role;
+  d.textContent=m.text;
+  area.appendChild(d);
+ });
+ area.scrollTop=area.scrollHeight;
+}
+function renderHistory(){
+ const list=document.getElementById("history");
+ const q=document.getElementById("search").value.toLowerCase();
+ list.innerHTML="";
+ chats.filter(c=>c.title.toLowerCase().includes(q)).forEach(c=>{
+  const b=document.createElement("button");
+  b.textContent="💬 "+c.title;
+  b.onclick=()=>{current=c.id;renderMessages();showPage("chat")};
+  list.appendChild(b);
+ });
+}
+function sendMessage(){
+ const input=document.getElementById("question");
+ const value=input.value.trim();
+ if(!value && !selectedPhoto)return;
+ if(!current){
+  current=Date.now().toString();
+  chats.unshift({id:current,title:value.slice(0,35)||"New chat",messages:[]});
+ }
+ const chat=chats.find(c=>c.id===current);
+ chat.messages.push({role:"user",text:value+(selectedPhoto?" [Photo selected]":"")});
+ chat.messages.push({role:"bot",text:"Hello! 💜 LUMI AI's interface is ready. A real AI service still needs to be connected to answer your questions."});
+ input.value="";
+ selectedPhoto=null;
+ document.getElementById("photo").value="";
+ document.getElementById("photoStatus").textContent="Choose a photo or type a message.";
+ save();
+ renderMessages();
+}
+function photoSelected(){
+ const f=document.getElementById("photo").files[0];
+ if(!f)return;
+ if(!f.type.startsWith("image/"))return;
+ selectedPhoto=f;
+ document.getElementById("photoStatus").textContent="Selected: "+f.name;
+}
+function showPage(name){
+ document.getElementById("chatPage").style.display=name==="chat"?"block":"none";
+ document.getElementById("plansPage").classList.toggle("active",name==="plans");
+ document.getElementById("settingsPage").classList.toggle("active",name==="settings");
+ document.getElementById("sidebar").classList.remove("open");
+}
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+function setTheme(bg,fg){
+ document.body.style.background=bg;
+ document.body.style.color=fg;
+}
+renderHistory();
 </script>
-
 </body>
 </html>
 

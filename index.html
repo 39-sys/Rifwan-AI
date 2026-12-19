@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIFWAN AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101426;
+  color: white;
+}
+header {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #30364c;
+}
+.logo { font-size: 25px; font-weight: bold; color: #8c9cff; }
+nav a { color: white; text-decoration: none; margin-left: 20px; }
+main { text-align: center; padding: 90px 20px 30px; }
+h1 { font-size: 48px; margin-bottom: 12px; }
+h1 span { color: #8c9cff; }
+.subtitle { color: #b9bfd3; font-size: 18px; }
+.chat {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 22px;
+  background: #1c233b;
+  border-radius: 18px;
+}
+#messages {
+  min-height: 100px;
+  text-align: left;
+  line-height: 1.6;
+}
+.input-area { display: flex; gap: 10px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  background: #303953;
+  color: white;
+}
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  background: #7185ff;
+  color: white;
+  cursor: pointer;
+}
+.note { color: #aeb6cc; font-size: 12px; }
+footer { text-align: center; padding: 30px; color: #aeb6cc; }
+@media(max-width: 500px) {
+  h1 { font-size: 35px; }
+  header { padding: 18px; }
+  nav a { margin-left: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RIFWAN AI</div>
+  <nav><a href="#">Home</a><a href="#chat">AI Chat</a></nav>
+</header>
+
+<main>
+  <h1>Welcome to <span>RIFWAN AI</span></h1>
+  <p class="subtitle">Your Smart AI Assistant</p>
+  <p>Ask questions, explore ideas and learn something new!</p>
+
+  <section class="chat" id="chat">
+    <div id="messages">
+      <p>🤖 Hello! Welcome to RIFWAN AI.</p>
+      <p>Type a message to try our demo.</p>
+    </div>
+    <div class="input-area">
+      <input id="question" placeholder="Ask something...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+    <p class="note">This is a demo chat. It does not connect to a real AI yet.</p>
+  </section>
+</main>
+
+<footer>© 2026 RIFWAN AI | Made with creativity</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const user = document.createElement("p");
+  user.textContent = "You: " + question;
+  messages.appendChild(user);
+
+  const reply = document.createElement("p");
+  reply.textContent = "RIFWAN AI: Thanks for trying our demo! A real AI connection will be added later.";
+  messages.appendChild(reply);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>

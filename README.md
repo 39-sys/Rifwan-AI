@@ -1,2 +1,2 @@
-# Rifwan-AI
+✦ LUMI AI ✦
 My first website project
